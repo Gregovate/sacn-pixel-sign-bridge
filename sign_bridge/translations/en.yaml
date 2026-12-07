@@ -1,0 +1,49 @@
+configuration:
+  sign_name:
+    name: Sign name
+    description: Name shown by sACN monitoring tools. Use 1–63 printable ASCII characters.
+  controller_ip:
+    name: Pixel controller IPv4 address
+    description: Required before starting. Enter the address of the controller that drives the matrix.
+  layout:
+    name: Row wiring
+    description: Serpentine rows alternate direction. Progressive rows all run the same way. The MSB preset uses two banks of 17 rows.
+  width:
+    name: Matrix width
+    description: Count the pixels across the sign as viewed from the front.
+  height:
+    name: Matrix height
+    description: Count the pixels from the top of the sign to the bottom.
+  start_corner:
+    name: First pixel location
+    description: Where the first pixel sits as viewed from the front. The MSB preset sets this for each bank.
+  color_order:
+    name: Channel order
+    description: RGB channel order expected at the controller input. Use RGB if the controller handles the physical pixel order.
+  first_universe:
+    name: First sACN universe
+    description: The first input universe assigned to this sign. The bridge starts at channel 1.
+  pixels_per_universe:
+    name: Pixels per universe
+    description: Match the controller input patch. 170 three-channel pixels use 510 channels.
+  priority:
+    name: Overlay priority
+    description: Choose a priority above the show player so messages can take over the sign.
+  bind_ip:
+    name: Home Assistant lighting-network IPv4 address
+    description: Use 0.0.0.0 for automatic routing or the host address on the lighting network.
+  mqtt_host:
+    name: MQTT broker hostname or IP
+    description: Use core-mosquitto for the Home Assistant OS Mosquitto broker app.
+  mqtt_port:
+    name: MQTT port
+    description: TCP port used by the local MQTT broker. The default is 1883.
+  mqtt_username:
+    name: MQTT username
+    description: Broker account with permission to subscribe to the command topic.
+  mqtt_password:
+    name: MQTT password
+    description: Password for the MQTT account.
+  mqtt_topic:
+    name: Command topic
+    description: The exact MQTT topic your Home Assistant actions publish to.

@@ -1,0 +1,3 @@
+paho-mqtt==2.1.0
+Pillow==12.2.0
+sacn==1.11.0

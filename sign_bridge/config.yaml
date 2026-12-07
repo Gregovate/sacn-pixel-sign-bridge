@@ -1,0 +1,42 @@
+name: sACN Pixel Sign Bridge
+version: "0.1.0"
+slug: sacn_pixel_sign_bridge
+description: Display timed Home Assistant messages on an E1.31 pixel matrix.
+url: https://github.com/Gregovate/sacn-pixel-sign-bridge
+arch:
+  - amd64
+startup: application
+boot: manual
+init: false
+host_network: true
+options:
+  sign_name: Pixel Sign
+  layout: serpentine
+  width: 80
+  height: 34
+  start_corner: top_left
+  color_order: RGB
+  first_universe: 1
+  pixels_per_universe: 170
+  priority: 150
+  bind_ip: 0.0.0.0
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_topic: pixel_sign/command
+schema:
+  sign_name: str
+  controller_ip: str?
+  layout: list(serpentine|progressive|msb_split_80x34)
+  width: int(2,256)
+  height: int(2,256)
+  start_corner: list(top_left|top_right|bottom_left|bottom_right)
+  color_order: list(RGB|RBG|GRB|GBR|BRG|BGR)
+  first_universe: int(1,63999)
+  pixels_per_universe: int(1,170)
+  priority: int(0,200)
+  bind_ip: str
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: password?
+  mqtt_topic: str
