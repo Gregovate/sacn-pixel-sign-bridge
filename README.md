@@ -25,7 +25,15 @@ This project grew out of the roadside seed-pixel signs at Making Spirits Bright.
 | Seed pixels | Visionary Light Shows 12 V XL seed pixels with 2-inch wire spacing. The vendor lists them as IP68 and supplies its spools with bare ends. [Visionary Light Shows seed pixels](https://visionarylightshows.com/collections/seed-pixels/products/12v-seed-pebble-fairy-pixels-ip68-rating-and-xconnect-free-shipping) |
 | Controller connections | We soldered on LOR connector pigtails (“dangles”) for the 16 pixel outputs. |
 
-The MSB bridge preset addresses **80 × 34 = 2,720 RGB pixels**. Each of the 16 outputs gets 170 pixels, which use 510 DMX channels in one sACN universe. The two backers provide 160 more mounting positions than the preset addresses.
+The two backers provide 2,880 mounting positions. The **Front Entrance** Light-O-Rama preview (revision 65, prop `Open-Close Matrix 01`) defines an **80 × 34** grid with **2,720** numbered RGB pixels in **GRB** channel order. We checked every grid position against the bridge’s `msb_split_80x34` preset. Both 17-row halves start at their lower right as viewed from the front. Pixel 1 starts the bottom half and pixel 1,361 starts the top half.
+
+The Front Entrance uses **universes 340–355**, with 170 RGB pixels (510 DMX channels) per universe. LOR records this continuous patch in three channel-grid entries. These are the addresses in the MSB show. Set the first universe to match your own controller.
+
+| Preview pixel numbers | Start address | End address |
+| --- | --- | --- |
+| 1–1,000 | Universe 340, channel 1 | Universe 345, channel 450 |
+| 1,001–2,000 | Universe 345, channel 451 | Universe 351, channel 390 |
+| 2,001–2,720 | Universe 351, channel 391 | Universe 355, channel 510 |
 
 **Choosing a controller.** The bridge sends unicast sACN (E1.31) over Ethernet. The LOR pigtails connect the controller outputs to the pixel strings. Match the controller’s input-universe patch to its physical outputs. One universe per output is the MSB configuration. Check that the receiving controller or gateway accepts two simultaneous sACN sources and honors universe priority. With a sequence playing, display a ten-second message and watch for the sequence to resume when the bridge releases the universes. [Controller setup and handoff test](sign_bridge/DOCS.md#4-display-a-message-and-verify-handoff)
 
