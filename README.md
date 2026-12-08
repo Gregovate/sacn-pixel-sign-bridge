@@ -6,6 +6,14 @@ Put a live message on a pixel-matrix sign from Home Assistant while the show's s
 
 This project grew out of the roadside seed-pixel signs at Making Spirits Bright. The public edition starts with one sign and a ten-second message. It includes the park's 80 × 34 active-pixel mapping and supports horizontal progressive and serpentine matrices. Your Home Assistant automations choose the message and timing.
 
+## Uses
+
+- **Tell guests where to tune.** Display “TUNE TO” on the first line and “89.1 FM” on the second so drivers can hear the show on their car radios. If you move to another FM frequency, update the sign message in Home Assistant while the sequence keeps playing.
+- **Share show hours and voting information.** Show tonight’s opening and closing times, announce extended hours, or tell guests where to vote for their favorite song or display.
+- **Choose text and background colors for each message.** Use green text on black for “OPEN” or white text on red for “CLOSED.” Set the foreground and background independently to suit your display.
+
+## Installation
+
 [![Add the Engineering Innovations app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FGregovate%2Fsacn-pixel-sign-bridge)
 
 1. On **Home Assistant OS (amd64)**, open the button above and select **Add**.
