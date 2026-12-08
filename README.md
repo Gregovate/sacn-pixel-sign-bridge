@@ -10,6 +10,9 @@ This project grew out of the roadside seed-pixel signs at Making Spirits Bright.
 
 - **Tell guests where to tune.** Display “TUNE TO” on the first line and “89.1 FM” on the second so drivers can hear the show on their car radios. If you move to another FM frequency, update the sign message in Home Assistant while the sequence keeps playing.
 - **Share show hours and voting information.** Show tonight’s opening and closing times, announce extended hours, or tell guests where to vote for their favorite song or display.
+- **Show live traffic counts and conditions.** At Making Spirits Bright, Home Assistant supplies the number of cars that have entered and the current traffic status, so guests can see whether traffic is light, moderate, or busy.
+- **Announce weather closures.** When weather closes the show, we display a closure notice so arriving drivers know the gates are closed.
+- **Share food donation progress.** We display the total pounds of food collected so far this season and the percentage of our collection goal. Other displays can use their own Home Assistant sensors for messages like these. [Show a sensor value on your sign](sign_bridge/DOCS.md#5-display-a-home-assistant-sensor)
 - **Choose text and background colors for each message.** Use green text on black for “OPEN” or white text on red for “CLOSED.” Set the foreground and background independently to suit your display.
 
 ## Installation
