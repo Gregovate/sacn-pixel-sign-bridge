@@ -40,7 +40,7 @@ The Front Entrance uses **universes 340–355**, with 170 RGB pixels (510 DMX ch
 
 ### Controller options for a new sign
 
-The signs in the video each run on a repurposed PixCon16. MSB also uses two 48-channel HolidayCoro AlphaPix controllers that plug directly into the show’s E1.31 Ethernet network. Every channel on those controllers is assigned to the Mega Cube or the Mega Tree. For a new sign with the same 16 strings, look for a dedicated 16-output pixel controller with native unicast E1.31 input. Light-O-Rama’s product named **Pixie16** uses a PixieLink adapter for E1.31. [LOR Pixie networking](https://www1.lightorama.com/help/light-o-rama-pixie-series-cont.htm)
+Each sign in the video connects directly to the show’s E1.31 Ethernet network through its own **Light-O-Rama PixCon16**. MSB also uses two 48-channel HolidayCoro AlphaPix controllers that plug directly into the show’s E1.31 Ethernet network. Every channel on those controllers is assigned to the Mega Cube or the Mega Tree. For a new sign with the same 16 strings, look for a dedicated 16-output pixel controller with native unicast E1.31 input.
 
 | Option | What to order and check |
 | --- | --- |
