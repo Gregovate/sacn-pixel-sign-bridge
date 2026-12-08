@@ -15,9 +15,13 @@ This project grew out of the roadside seed-pixel signs at Making Spirits Bright.
 
 **What you need:** an MQTT broker accessible to Home Assistant and the app, an E1.31 controller that accepts unicast sACN and honors universe priority, and dedicated sign universes. The public build accepts text and test commands over MQTT. Park-specific helpers, playlists and dashboards belong to the MSB installation.
 
+**Falcon Player (FPP) — expected to work, untested.** Making Spirits Bright uses Light-O-Rama for show playback. FPP users can send E1.31 unicast to their pixel controller on the same sign universes as the bridge. Set FPP’s output priority below the bridge’s priority (for example, 100 and 150). The controller must honor both sources and resume the FPP sequence after the bridge releases the sign. MSB has not tested that handoff with FPP. [FPP channel outputs](https://manual.falconplayer.com/054-channel-outputs/) · [Ten-second handoff test](sign_bridge/DOCS.md#4-display-a-message-and-verify-handoff)
+
 **Testing a setup?** [Open an issue](https://github.com/Gregovate/sacn-pixel-sign-bridge/issues) with the controller model and firmware, show player, matrix dimensions, wiring layout, and what happened during handoff. Hardware compatibility for this public build is being established.
 
 ## Hardware in the Making Spirits Bright signs
+
+**Example bill of materials (BOM) for one MSB sign.** Your parts list depends on the matrix size, pixel type and voltage, and the controller and power equipment you already own. An assembled controller may include the power supply, enclosure and dangles. For a DIY build, count those parts individually and include a player computer only if your setup needs one.
 
 | Part | What we used for one sign |
 | --- | --- |
@@ -47,7 +51,7 @@ Each sign in the video connects directly to the show’s E1.31 Ethernet network 
 | HolidayCoro AlphaPix Classic 16 V3 Ready2Run (845), assembled | The controller receives E1.31 directly over Ethernet and has 16 local pixel outputs. The package includes the HC-2500 enclosure and 16 xConnect pigtails. Select the 12 V supply option for the sign. [HolidayCoro AlphaPix Classic 16 system](https://www.holidaycoro.com/16-Output-E1-31-Artnet-Pixel-Controller-Assembled-p/845.htm) |
 | HolidayCoro Flex Ready2Run (952-1), assembled to order | Select the AlphaPix Evolution CPU, one local 16-port SPI board with 16 xConnect pigtails, and 12 V power sized for your strings and brightness. The system includes the HC-2500 enclosure. [HolidayCoro configurator](https://www.holidaycoro.com/Flex-System-Ready2Run-Assembled-Controller-p/952-1.htm) |
 | Light-O-Rama Aurora Core, assembled 12 V | LOR supplies the board, enclosure and power supply. Dangles are an ordering option. [LOR assembled controller](https://store.lightorama.com/products/aurora-core-16-port-controller-assembled-12-volt-system) |
-| Kulp K16, DIY | The **PocketBeagle 2** is the small computer that runs Falcon Player (FPP). The K16 plugs into it and provides the 16 pixel outputs. Select the computer and an FPP microSD card, then budget for the enclosure, 12 V supply, mounting, wiring, connectors and assembly. FPP 10.5 offers **Bridge Input Source Priority**. [K16 board and options](https://kulplights.com/product/k16/) · [FPP input settings](https://manual.falconplayer.com/020-fpp-settings/#inputoutput) |
+| Kulp K16, DIY | The **PocketBeagle 2** is the small computer that runs Falcon Player (FPP). The K16 plugs into it and provides the 16 pixel outputs. Select the computer and an FPP microSD card, then budget for the enclosure, 12 V supply, mounting, wiring, connectors and assembly. When FPP receives two network sources and drives the pixels locally, FPP 10.5 offers **Bridge Input Source Priority**. [K16 board and options](https://kulplights.com/product/k16/) · [FPP input settings](https://manual.falconplayer.com/020-fpp-settings/#inputoutput) |
 
 HolidayCoro documents native E1.31 input. Two-source priority and release with the sign bridge still need confirmation for the specific AlphaPix model and firmware. Ask the vendor whether a priority-150 unicast source can temporarily override a continuously transmitting priority-100 source on the same universes, and how quickly the lower-priority source resumes after stream termination.
 
