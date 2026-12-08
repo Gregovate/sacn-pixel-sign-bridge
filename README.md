@@ -38,6 +38,16 @@ The Front Entrance uses **universes 340–355**, with 170 RGB pixels (510 DMX ch
 
 **Choosing a controller.** The bridge sends unicast sACN (E1.31) over Ethernet. The LOR pigtails connect the controller outputs to the pixel strings. Match the controller’s input-universe patch to its physical outputs. One universe per output is the MSB configuration. Check that the receiving controller or gateway accepts two simultaneous sACN sources and honors universe priority. With a sequence playing, display a ten-second message and watch for the sequence to resume when the bridge releases the universes. [Controller setup and handoff test](sign_bridge/DOCS.md#4-display-a-message-and-verify-handoff)
 
-**Lower-cost option for a new build.** The Kulp Lights K16 has 16 local pixel outputs, supports 12 V and has wired Ethernet. Select a PocketBeagle 2 and an SD card with Falcon Player (FPP). The board drives WS281x-compatible pixels, so check the pixel protocol when choosing strands. FPP 10.5 includes **Bridge Input Source Priority** under the advanced Input/Output settings. Enable it so the sign bridge can take priority over the running show. The K16 is a candidate for bench testing. The MSB signs in the video run on the PixCon16. [K16 board and options](https://kulplights.com/product/k16/) · [FPP input settings](https://manual.falconplayer.com/020-fpp-settings/#inputoutput)
+### Controller options for a new sign
+
+The signs in the video each run on a repurposed PixCon16. Elsewhere in the show, MSB uses two 48-channel HolidayCoro AlphaPix controllers for the Mega Cube and Mega Tree. We have yet to verify the sign bridge’s two-source handoff on an AlphaPix.
+
+| Option | What to order and check |
+| --- | --- |
+| HolidayCoro Flex Ready2Run (952-1), assembled to order | Select the AlphaPix Evolution CPU, one local 16-port SPI board with 16 xConnect pigtails, and 12 V power sized for your strings and brightness. The system includes the HC-2500 enclosure. For a retrofit, check connector style and pinout against the existing LOR dangles and allow for adapters if needed. [HolidayCoro configurator](https://www.holidaycoro.com/Flex-System-Ready2Run-Assembled-Controller-p/952-1.htm) |
+| Light-O-Rama Aurora Core, assembled 12 V | LOR supplies the board, enclosure and power supply. Select the dangles that match your sign when comparing the complete price. [LOR assembled controller](https://store.lightorama.com/products/aurora-core-16-port-controller-assembled-12-volt-system) |
+| Kulp K16, DIY | The **PocketBeagle 2** is the small computer that runs Falcon Player (FPP). The K16 plugs into it and provides the 16 pixel outputs. Select the computer and an FPP microSD card, then budget for the enclosure, 12 V supply, mounting, wiring, connectors and assembly. FPP 10.5 offers **Bridge Input Source Priority**. [K16 board and options](https://kulplights.com/product/k16/) · [FPP input settings](https://manual.falconplayer.com/020-fpp-settings/#inputoutput) |
+
+Before buying a controller for this application, verify its handling of two simultaneous unicast sACN senders on one test universe. Keep a moving LOR sequence running, display a higher-priority bridge message for ten seconds, and check that the message holds steady and the moving pattern resumes after release. Record the controller model and firmware with the result.
 
 [Setup and troubleshooting](sign_bridge/DOCS.md) · [Version history](sign_bridge/CHANGELOG.md)
